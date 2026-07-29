@@ -19,7 +19,7 @@ async function getNativeCoinPrice(networkName: ChainName): Promise<number> {
                 return chains[networkName].currency?.price
             }
             let url = `https://min-api.cryptocompare.com/data/price?fsym=${chains[networkName].currency.name}&tsyms=USD`
-            let resp = await axios.get(url)
+            let resp = await axios.get(url, {headers: {"User-Agent": `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36`, "origin": "https://www.cryptocompare.com", "referer": "https://www.cryptocompare.com/"}})
             let body: {USD: number} = resp.data
             return body.USD
         },
